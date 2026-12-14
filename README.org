@@ -1,0 +1,63 @@
+#+TITLE: cl-cc-php
+[[https://github.com/nerima-lisp/cl-cc-php/actions/workflows/ci.yml][https://github.com/nerima-lisp/cl-cc-php/actions/workflows/ci.yml/badge.svg]] [[file:LICENSE][https://img.shields.io/badge/License-MIT-yellow.svg]] [[https://nerima-lisp.github.io/cl-cc-php/][https://img.shields.io/badge/docs-nerima--lisp.github.io-blue]]
+
+The PHP frontend for the [[https://github.com/nerima-lisp/cl-cc][cl-cc]] Common Lisp compiler: a lexer, parser, and grammar that turn PHP source into cl-cc's AST, plus the PHP runtime builtins that compiled code calls into.
+
+* Quick Start
+#+begin_src lisp
+(asdf:load-system "cl-cc-php")
+
+(cl-cc/php:parse-php-source "<?php $x = 1 + 2;")
+#+end_src
+
+=parse-php-source= returns a list of top-level cl-cc AST nodes. =tokenize-php-source= gives you the token stream instead, and =parse-php-source-to-cst= gives you a concrete syntax tree when you need the surface detail the AST drops.
+
+* Install
+Add the flake input:
+
+#+begin_src nix
+cl-cc-php = {
+  url = "github:nerima-lisp/cl-cc-php";
+  flake = false;
+};
+#+end_src
+
+Then depend on it from your =.asd=:
+
+#+begin_src lisp
+:depends-on ("cl-cc-php")
+#+end_src
+
+cl-cc-php needs the compiler systems =cl-cc-ast=, =cl-cc-bootstrap=, =cl-cc-parse=, and =cl-cc-vm= from their separately pinned sibling source repositories. It also uses [[https://github.com/nerima-lisp/cl-host-kit][cl-host-kit]] and [[https://github.com/nerima-lisp/cl-json-kit][cl-json-kit]] at runtime. The umbrella cl-cc checkout is not a PHP package dependency. See [[https://nerima-lisp.github.io/cl-cc-php/getting-started/][Getting Started]].
+
+* Documentation
+- [[https://nerima-lisp.github.io/cl-cc-php/getting-started/][Getting Started]]
+- [[https://nerima-lisp.github.io/cl-cc-php/guide/core-concepts/][Core Concepts]]
+- [[https://nerima-lisp.github.io/cl-cc-php/reference/api/][API Reference]]
+- [[https://nerima-lisp.github.io/cl-cc-php/reference/architecture/][Architecture]]
+- [[https://nerima-lisp.github.io/cl-cc-php/reference/compatibility/][Compatibility]]
+
+* Development
+#+begin_src sh
+nix develop                          # SBCL with the dependency roots exported
+nix flake check --print-build-logs   # tests, formatting, and docs
+nix run .#test                       # the test suite alone
+nix fmt                              # nixfmt via treefmt
+#+end_src
+
+Without Nix, =run-tests.lisp= uses sibling checkouts for the compiler systems and library dependencies. See [[https://nerima-lisp.github.io/cl-cc-php/getting-started/][Getting Started]] for the expected source roots:
+
+#+begin_src sh
+sbcl --script run-tests.lisp
+#+end_src
+
+See [[https://nerima-lisp.github.io/cl-cc-php/project/development/][Development]].
+
+* Contributing
+See the organisation-wide [[https://github.com/nerima-lisp/.github/blob/main/CONTRIBUTING.md][contributing guide]] and [[https://github.com/nerima-lisp/.github/blob/main/CODE_OF_CONDUCT.md][code of conduct]].
+
+* Support
+Open an issue at [[https://github.com/nerima-lisp/cl-cc-php/issues][nerima-lisp/cl-cc-php/issues]]. For security reports, follow the [[https://github.com/nerima-lisp/.github/blob/main/SECURITY.md][security policy]].
+
+* License
+MIT — see [[file:LICENSE]].

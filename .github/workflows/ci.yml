@@ -41,7 +41,7 @@ jobs:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       # Runs the SBCL test suite (checks.default), the treefmt formatting gate
-      # (checks.formatting), and the mkdocs --strict build (checks.docs).
+      # (checks.formatting), and the orgsite build (checks.docs).
       #
       # Deliberately no `--all-systems`. The flake declares exactly one system,
       # x86_64-linux, which is what this runner builds, so the flag would not

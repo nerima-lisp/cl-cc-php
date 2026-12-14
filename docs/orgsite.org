@@ -1,0 +1,17 @@
+#+TITLE: cl-cc-php
+#+DESCRIPTION: CL-CC PHP frontend: lexer, parser, and grammar
+#+SITE_URL: https://nerima-lisp.github.io/cl-cc-php/
+#+REPO_URL: https://github.com/nerima-lisp/cl-cc-php
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/core-concepts.org][Core Concepts]]
+  - [[file:src/guide/recipes.org][Recipes]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/architecture.org][Architecture]]
+  - [[file:src/reference/compatibility.org][Compatibility]]
+  - [[file:src/reference/glossary.org][Glossary]]
+- Project
+  - [[file:src/project/development.org][Development]]
